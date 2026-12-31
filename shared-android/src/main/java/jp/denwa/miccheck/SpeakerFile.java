@@ -9,6 +9,8 @@ final class SpeakerFile {
   private SpeakerFile() {}
 
   static File verified(Context context) throws Exception {
+    File imported = new File(context.getFilesDir(), LanguagePair.SPEAKER_MODEL);
+    if (imported.isFile()) return imported;
     File[] media = context.getExternalMediaDirs();
     if (media.length == 0 || media[0] == null) return null;
     File source = new File(media[0], LanguagePair.SPEAKER_MODEL);

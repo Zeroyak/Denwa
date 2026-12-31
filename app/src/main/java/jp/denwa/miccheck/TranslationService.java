@@ -119,6 +119,7 @@ public class TranslationService extends CaptureService {
         throw new IOException("mic");
       status = "Идёт перевод · " + model;
       capturing = true;
+      Log.i("DenwaLive", BuildInfo.TAG + " input=" + modes[source] + " started");
       SubtitleService.listening(source == 1 ? "Включите видео или музыку…" : "Слушаю…");
       if (source == 0)
         SubtitleService.requestSpeaker(this);
@@ -187,6 +188,7 @@ public class TranslationService extends CaptureService {
         engine.close();
       }
       capturing = false;
+      Log.i("DenwaLive", BuildInfo.TAG + " input=" + modes[source] + " translated=" + hasText);
       finished = true;
       active = false;
       SubtitleService.done(stop || cancelled);

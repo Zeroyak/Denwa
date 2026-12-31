@@ -26,6 +26,11 @@ public class Main extends BaseMain {
   }
   protected void onActivityResult(int req, int code, Intent data) {
     super.onActivityResult(req, code, data);
+    if (req == ModelImport.CAM || req == ModelImport.HY) {
+      if (code == RESULT_OK && data != null && data.getData() != null)
+        ModelImport.start(this, req, data.getData());
+      return;
+    }
     if (req != 13)
       return;
     if (code == RESULT_OK && data != null && SubtitleService.service != null)

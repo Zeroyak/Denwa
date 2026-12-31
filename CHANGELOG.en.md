@@ -4,6 +4,8 @@
 
 ## 0.29.3
 
+- Build 34 adds an Android file picker for optional CAM++ and HY-MT models, verifies SHA-256 before replacing files and preserves existing media-folder installations.
+
 - Build ONNX Runtime 1.17.1 from source. Load optional CAM++ weights from local storage after SHA-256 verification. Switch to the Denwa Release signing certificate.
 
 ## 0.29.2

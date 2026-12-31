@@ -25,12 +25,16 @@ final class HyTranslator {
     }
   }
   static void load(Context c) {
+    loading = true;
+    state = "Проверка модели…";
     new Thread(() -> {
       try {
-        File[] dirs = c.getExternalMediaDirs();
-        if (dirs.length == 0 || dirs[0] == null)
-          throw new IOException("no media");
-        File f = new File(dirs[0], LanguagePair.HY_MODEL);
+        File f = new File(c.getFilesDir(), LanguagePair.HY_MODEL);
+        if (!f.isFile()) {
+          File[] dirs = c.getExternalMediaDirs();
+          if (dirs.length == 0 || dirs[0] == null) throw new IOException("no media");
+          f = new File(dirs[0], LanguagePair.HY_MODEL);
+        }
         if (!f.isFile()) {
           state = "Модель HY-MT не установлена";
           return;

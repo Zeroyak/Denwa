@@ -46,18 +46,7 @@ final class ModelLoader {
         Engine.tiny(Engine.root, null, null);
         tinyReady = true;
         Log.i("DenwaLive", BuildInfo.TAG + " loaded ms=" + (Engine.now() - t));
-        try {
-          File voice = SpeakerFile.verified(c);
-          if (voice != null) {
-            System.loadLibrary("sherpa-onnx-jni");
-            Voices.model = new com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor(voice.getPath());
-            Log.i("DenwaLive", BuildInfo.TAG + " voices ready");
-          } else {
-            Log.i("DenwaLive", BuildInfo.TAG + " no optional speaker model");
-          }
-        } catch (Throwable ex) {
-          Log.w("DenwaLive", BuildInfo.TAG + " voices unavailable", ex);
-        }
+        loadVoice(c);
         HyTranslator.load(c);
         loaded = true;
         TranslationService.status = "Готово · автономный режим";
@@ -68,5 +57,19 @@ final class ModelLoader {
         loading = false;
       }
     }).start();
+  }
+  static void loadVoice(Context c) {
+    try {
+      File voice = SpeakerFile.verified(c);
+      if (voice != null) {
+        System.loadLibrary("sherpa-onnx-jni");
+        Voices.model = new com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor(voice.getPath());
+        Log.i("DenwaLive", BuildInfo.TAG + " voices ready");
+      } else {
+        Log.i("DenwaLive", BuildInfo.TAG + " no optional speaker model");
+      }
+    } catch (Throwable ex) {
+      Log.w("DenwaLive", BuildInfo.TAG + " voices unavailable", ex);
+    }
   }
 }

@@ -17,7 +17,8 @@ abstract class BaseMain extends Activity {
   LinearLayout sample;
   Button live, end, setup, clear, device, mic;
 
-  TextView hyState;
+  TextView hyState, importState;
+  Button chooseCam, chooseHy;
   abstract void begin(boolean dial, int mode);
   void begin(boolean dial) {
     begin(dial, 0);
@@ -223,6 +224,19 @@ abstract class BaseMain extends Activity {
     option(extras, "eco26", "Экономичный режим",
         "В обычном разговоре HY-MT проверяет только короткие сомнительные фразы с числами или вопросом. При нагреве уточнения приостанавливаются.");
     hyState = text(extras, "", 14, green, 8, true);
+    LinearLayout models = card(a);
+    text(models, "Дополнительные модели", 18, ink, 0, true);
+    text(models, "Выберите свой файл. Denwa проверит его и сохранит копию на телефоне. "
+        + "Для перевода обе модели необязательны.", 14, muted, 6, false);
+    chooseCam = action(models, "Голоса · CAM++ (.onnx)", 0xffd7e9e3, green,
+        v -> ModelImport.pick(this, ModelImport.CAM));
+    text(models, "CAM++ advanced · 28 МБ · японская речь и перевод работают и без меток голосов.",
+        14, muted, 5, false);
+    chooseHy = action(models, "Уточнения · HY-MT (.gguf)", 0xffd7e9e3, green,
+        v -> ModelImport.pick(this, ModelImport.HY));
+    text(models, "HY-MT1.5-1.8B-Q4_K_M · 1,13 ГБ. Проверьте условия лицензии Tencent перед использованием.",
+        14, muted, 5, false);
+    importState = text(models, "", 14, green, 8, true);
     LinearLayout opts = card(a);
     text(opts, "Телефонные звонки", 18, ink, 0, true);
     option(opts, "offer", "Кнопка во время звонка",
@@ -304,9 +318,17 @@ abstract class BaseMain extends Activity {
               : call
               ? "Для перевода нужен звук из динамика."
               : "Для видео разрешите захват звука Android. Изображение не записывается. Для звонка нажмите «Перевести» после ответа.");
+      boolean canImport = ModelLoader.loaded && !active && !HyTranslator.loading && !ModelImport.busy;
+      chooseCam.setEnabled(canImport);
+      chooseHy.setEnabled(canImport);
+      String message = ModelImport.status;
+      if (!ModelImport.busy && !canImport)
+        message = active ? "Для импорта остановите перевод." : "Загрузка моделей…";
+      put(importState, message);
+      importState.setVisibility(message.isEmpty() ? View.GONE : View.VISIBLE);
       put(hyState,
           HyTranslator.state
-              + (ModelLoader.loaded && Voices.model == null ? " · голоса недоступны" : ""));
+              + (Voices.model != null ? " · CAM++ готова" : " · без меток голосов"));
       device.setVisibility(ok && !call ? 0 : 8);
       mic.setVisibility(ok && !call ? 0 : 8);
       setup.setVisibility(connected ? 8 : 0);
