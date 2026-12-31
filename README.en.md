@@ -1,5 +1,11 @@
 # Denwa
 
+![Android 12+](https://img.shields.io/badge/Android-12%2B-3DDC84?logo=android&logoColor=white)
+[![License Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue)](LICENSE)
+![Offline 100%](https://img.shields.io/badge/Offline-100%25-success)
+![Built with OpenAI Codex](https://img.shields.io/badge/Built_with-OpenAI_Codex-412991)
+![Handwritten code 0%](https://img.shields.io/badge/Handwritten_code-0%25-orange)
+
 [Русский](README.md) · **English**
 
 Denwa displays live Japanese speech and its Russian translation over phone calls, videos and in-person conversations. Speech recognition and translation run on your Android device. No root access or server is required.
@@ -38,6 +44,12 @@ Drag the caption window to move it. An ellipsis marks a draft and a check mark c
 - Rapid changes of speaker, short replies and numbers can lead to recognition errors. Double-check amounts, dates and addresses.
 - The app manifest requests no `INTERNET` permission. Denwa keeps conversation history in memory and preferences on the device. The accessibility service receives window events from Phone by Google. Remember that people nearby may see the captions.
 - OPUS-MT provides the initial translation. HY-MT is an optional, separate download. Review the [third-party terms](THIRD_PARTY_NOTICES.en.md) before installing it.
+
+## 🤖 How Denwa was built
+
+Denwa started with the idea of showing translated captions during phone calls. Later versions added captions for videos and in-person conversations, along with speaker labels.
+
+The app was developed with OpenAI Codex. Each version was tested on Android for speech recognition accuracy, translation quality and caption latency. The results guided model selection and interface improvements.
 
 ## Development
 
