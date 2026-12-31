@@ -1,0 +1,5 @@
+BasedOnStyle: Google
+Language: Java
+ColumnLimit: 104
+BreakStringLiterals: false
+AllowShortFunctionsOnASingleLine: Empty

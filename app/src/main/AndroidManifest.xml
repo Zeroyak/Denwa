@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="jp.denwa.jaru" android:versionCode="30" android:versionName="0.29">
+<uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+<uses-sdk android:minSdkVersion="31" android:targetSdkVersion="34"/>
+<uses-permission android:name="android.permission.RECORD_AUDIO"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+<uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"/>
+<application android:icon="@drawable/denwa" android:label="Denwa" android:allowBackup="false" android:theme="@android:style/Theme.Material.Light.NoActionBar">
+<service android:name="jp.denwa.miccheck.TranslationService" android:exported="false" android:foregroundServiceType="microphone|mediaProjection"/>
+<service android:name="jp.denwa.miccheck.Access" android:label="Denwa" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+<intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+<meta-data android:name="android.accessibilityservice" android:resource="@xml/probe_access"/>
+</service>
+<activity android:name="jp.denwa.miccheck.Start" android:taskAffinity="jp.denwa.jaru.start" android:exported="false" android:excludeFromRecents="true" android:theme="@android:style/Theme.Material.Light.Dialog.NoActionBar"/>
+<activity android:name="jp.denwa.miccheck.Main" android:exported="true" android:screenOrientation="portrait">
+<intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+</activity></application></manifest>

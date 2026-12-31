@@ -1,0 +1,39 @@
+--- a/src/ffi.rs
++++ b/src/ffi.rs
+@@ -619,3 +619,36 @@
+         );
+     }
+ }
++
++// Modified for Denwa: independent Silero VAD gate via the C ABI.
++
++// Denwa: an independent Silero state for speech segmentation before decoding.
++pub struct Gate {
++    state: crate::VadState,
++    block: [f32;512],
++    used: usize,
++}
++#[unsafe(no_mangle)]
++pub extern "C" fn denwa_gate_create() -> *mut Gate {
++    Box::into_raw(Box::new(Gate{state:crate::VadState::new(),block:[0.;512],used:0}))
++}
++/// # Safety: gate is exclusively owned by the input lane, samples are 800 i16 values.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn denwa_gate_push(m:*const Models, gate:*mut Gate, samples:*const i16) -> f32 {
++    let (Some(m),Some(g))=(unsafe{m.as_ref()},unsafe{gate.as_mut()}) else {return -1.};
++    let mut prob=0.0f32;
++    for v in unsafe{core::slice::from_raw_parts(samples,800)} {
++        g.block[g.used]=*v as f32 / 32768.;
++        g.used+=1;
++        if g.used==512 {
++            prob=prob.max(m.vad.chunk(&mut g.state,&g.block));
++            g.used=0;
++        }
++    }
++    prob
++}
++/// # Safety: gate came from denwa_gate_create, consumed once.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn denwa_gate_drop(gate:*mut Gate) {
++    if !gate.is_null(){drop(unsafe{Box::from_raw(gate)});}
++}

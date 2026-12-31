@@ -1,0 +1,5 @@
+OPUS-MT ja-ru · Helsinki-NLP · Apache License 2.0
+https://huggingface.co/Helsinki-NLP/opus-mt-ja-ru
+Revision a6c096d3caf5f4506aaf7e8a398f5f59c773a522
+Converted to CTranslate2 format with INT8 quantization for Denwa.
+Original model card in assets/models/ja_ru/README.md.

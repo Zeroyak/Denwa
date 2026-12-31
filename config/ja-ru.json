@@ -1,0 +1,11 @@
+{
+  "source": "ja",
+  "target": "ru",
+  "displayName": "日本語   →   Русский",
+  "recognizer": "ja.tzf",
+  "voiceActivity": "silero.onnx",
+  "translator": "ja_ru",
+  "speakerModel": "voice.onnx",
+  "refinement": "hy15.gguf",
+  "refinementSha256": "4383ac0c3c8e476de98ff979c2a3f069f8c4fb385e7860cf2d28da896cc477c7"
+}
