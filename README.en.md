@@ -4,7 +4,7 @@
 
 Denwa displays live Japanese speech and its Russian translation over phone calls, videos and in-person conversations. Speech recognition and translation run on your Android device. No root access or server is required.
 
-**Version 0.29.1** · Android 12+ · arm64-v8a · ARMv8.2-A with FP16 and DotProd · package `jp.denwa.jaru`
+**Version 0.29.2** · Android 12+ · arm64-v8a · ARMv8.2-A with FP16 and DotProd · package `jp.denwa.jaru`
 
 ## Getting started
 

@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.md) · **English**
 
+## 0.29.2
+
+- Local build with speaker-only JNI and updated notices. The voice model is unchanged.
+
 ## 0.29.1 · First private release
 
 - Signed APK for in-place upgrades from Denwa 0.29 and an [installation guide](INSTALL.md).

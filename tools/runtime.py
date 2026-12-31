@@ -25,8 +25,6 @@ for line in pins.splitlines():
         data = gzip.decompress(data)
     elif name == "voice.onnx":
         data = (args.deps / "3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx").read_bytes()
-    elif name == "libsherpa-onnx-jni.so":
-        data = (args.deps / name).read_bytes()
     elif key.startswith("lib/"):
         data = (Path("build/native") / name).read_bytes()
     else:

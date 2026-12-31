@@ -1,0 +1,33 @@
+Denwa speaker embedding module
+
+sherpa-onnx v1.12.23, Copyright (c) 2022-2024 Xiaomi Corporation and contributors,
+Apache License 2.0. https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.23
+Denwa uses a custom build, a feature-only OnlineStream adapter and a CAM++
+factory instead of the full upstream decoder, diarization and speech synthesis
+targets. The shipped library is not the upstream Android binary.
+
+kaldi-native-fbank v1.22.3, Xiaomi Corporation and contributors, Apache License 2.0
+https://github.com/csukuangfj/kaldi-native-fbank/tree/v1.22.3
+Kiss FFT (BSD-3-Clause, see KissFFT.txt)
+https://github.com/mborgerding/kissfft/tree/febd4caeed32e33ad8b2e0bb5ea77542c40f18ec
+
+Eigen 3.4.0, unchanged headers under MPL 2.0 and permissive terms.
+This build defines EIGEN_MPL2_ONLY. The source of the covered files is available
+under MPL 2.0 from https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz
+See Eigen-MPL2.txt and Eigen-BSD.txt.
+
+ONNX Runtime 1.17.1, MIT, Microsoft Corporation. See ONNX-Runtime.txt and
+ONNX-ThirdPartyNotices.txt. Android static archive from
+https://github.com/csukuangfj/onnxruntime-libs/releases/tag/v1.17.1
+
+CAM++ voice.onnx is the unmodified sherpa-onnx export of the Apache-2.0 model
+https://modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models
+3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx
+
+Source attributions for the audio front end also include
+Copyright 2013 Pegah Ghahremani
+Copyright (c) 2023 Pingfeng Luo
+Copyright 2009-2011 Karel Vesely, Petr Motlicek, Saarland University
+Copyright (c) 2024 Brno University of Technology (author: Karel Vesely)
+Copyright (c) 2022-2025 Xiaomi Corporation (author: Fangjun Kuang)

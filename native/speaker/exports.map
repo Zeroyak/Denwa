@@ -1,0 +1,11 @@
+{
+  global:
+    Java_com_k2fsa_sherpa_onnx_SpeakerEmbeddingExtractor_newFromFile;
+    Java_com_k2fsa_sherpa_onnx_SpeakerEmbeddingExtractor_createStream;
+    Java_com_k2fsa_sherpa_onnx_SpeakerEmbeddingExtractor_isReady;
+    Java_com_k2fsa_sherpa_onnx_SpeakerEmbeddingExtractor_compute;
+    Java_com_k2fsa_sherpa_onnx_OnlineStream_delete;
+    Java_com_k2fsa_sherpa_onnx_OnlineStream_acceptWaveform;
+    Java_com_k2fsa_sherpa_onnx_OnlineStream_inputFinished;
+  local: *;
+};

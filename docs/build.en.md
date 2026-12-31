@@ -6,12 +6,12 @@ The verified environment uses macOS arm64, Bash, Python 3.10.6, JDK 17, Android 
 
 ## Build from pinned inputs
 
-Set `JAVA_HOME`, `ANDROID_HOME` and `DENWA_RUNTIME`. The last variable points to a local copy of `runtime-clean.zip`. Its SHA-256 for this snapshot is `177ea23d6697a19803636c2b15414cf9917cd8f2a0ac56c322461350b4da25d0`. The build checks all nine model files and four libraries against `config/runtime.sha256`. You can also use an APK containing byte-identical inputs. APKs from before the JNI rebuild have different hashes.
+Set `JAVA_HOME`, `ANDROID_HOME` and `DENWA_RUNTIME`. The last variable points to a local copy of `runtime-0292.zip`. Its SHA-256 for this snapshot is `f18477577d8c23e2e523e9d659f6325cdc155e48f4b29df62dfb01a1ef746ea5`. The build checks all nine model files and four libraries against `config/runtime.sha256`. You can also use an APK containing byte-identical inputs. APKs from before the JNI rebuild have different hashes.
 
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export DENWA_RUNTIME="$HOME/denwa-deps/runtime-clean.zip"
+export DENWA_RUNTIME="$HOME/denwa-deps/runtime-0292.zip"
 bash build.sh
 shasum -a 256 build/Denwa-unsigned.apk
 ```
@@ -36,6 +36,8 @@ Keep the dependency sources, model files and `native-deps.sha256` checksum list 
 export DENWA_DEPS="$HOME/denwa-deps/native-deps"
 (cd "$DENWA_DEPS" && shasum -a 256 -c ../native-deps.sha256)
 bash native/build.sh
+export DENWA_SPEAKER_CACHE="$HOME/denwa-deps/speaker"
+bash native/speaker/build.sh
 python3 tools/runtime.py "$DENWA_DEPS" "$PWD/build/runtime.zip"
 export DENWA_RUNTIME="$PWD/build/runtime.zip"
 bash build.sh
@@ -50,7 +52,9 @@ Place the following inputs in `DENWA_DEPS`. See the [third-party notices](../THI
 - `sentencepiece-0.2.0` and `llama.cpp-b13747` — extracted sources of these versions.
 - `ja.tzf.gz` and `silero_vad.onnx.gz` — archives from the models directory of the pinned TinyASR weights revision.
 - `ja_ru` — the converted OPUS-MT model. To repeat the conversion, use Python 3.10, torch 2.7.1, transformers 4.48.3, ctranslate2 4.6.0, sentencepiece and numpy 1.26.4. Run `ct2-transformers-converter --model opus --output_dir ja_ru/model --quantization int8` on the local snapshot, then copy source.spm, target.spm and README.md into ja_ru. Byte-for-byte reproducibility of this conversion has not been verified.
-- `3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx` from the [speaker model release](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models) and `libsherpa-onnx-jni.so` from jniLibs/arm64-v8a in the [Android archive](https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.23/sherpa-onnx-v1.12.23-android-static-link-onnxruntime.tar.bz2). The vendor’s prebuilt JNI library is an external input.
+- `3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx` from the [speaker model release](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models).
+
+The speaker build needs NDK 27.2.12479018 (override with DENWA_SPEAKER_NDK). Run `bash native/speaker/build.sh --fetch` once with the cache variable set to download and verify the five pinned archives. Subsequent builds work offline. Use the resulting JNI file from build/native. The older vendor JNI includes speech synthesis and cannot be substituted.
 
 ## Optional refinement
 

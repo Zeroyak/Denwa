@@ -11,7 +11,8 @@
 | [TinyASR](https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84) и [японские веса](https://huggingface.co/TelegramMessenger/TinyASR/tree/0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239) | Apache-2.0. Патч Denwa добавляет независимый детектор речи в src/ffi.rs. Ревизии и SHA-256 архивов указаны в native/tinyasr/proof.json. |
 | [Silero VAD](https://github.com/snakers4/silero-vad) | MIT, Silero Team. Для silero.onnx действуют отдельные условия. |
 | [CAM++](https://modelscope.cn/models/iic/speech_campplus_sv_zh_en_16k-common_advanced) | Карточка исходной модели указывает Apache-2.0. Используется экспорт 3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx из [релиза sherpa](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models). Отдельных условий на странице конкретного файла не подтверждено. |
-| [sherpa-onnx 1.12.23](https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.12.23) | Apache-2.0. Упрощённый Java-интерфейс Denwa для SpeakerEmbeddingExtractor. Готовый JNI с [ONNX Runtime](https://github.com/microsoft/onnxruntime) под MIT. Уведомления ORT выбраны по строке версии 1.17.1 в бинарном файле. Точный граф статической линковки поставщика требует отдельной проверки перед раздачей APK. |
+| [sherpa-onnx 1.12.23](https://github.com/k2-fsa/sherpa-onnx/tree/v1.12.23) | Apache-2.0. Denwa собирает только модуль голосовых признаков с собственным потоком и фабрикой CAM++. Синтез речи и встроенная диаризация исключены. Статическая библиотека [ONNX Runtime 1.17.1](https://github.com/microsoft/onnxruntime/tree/v1.17.1) поставляется под MIT с отдельными уведомлениями. |
+| Признаки голоса | Kaldi Native Fbank 1.22.3 (Apache-2.0), Kiss FFT (BSD-3-Clause), неизменённые [исходники Eigen 3.4.0](https://gitlab.com/libeigen/eigen/-/archive/3.4.0/eigen-3.4.0.tar.gz) под MPL-2.0 и разрешительными лицензиями с EIGEN_MPL2_ONLY. Источники и авторы указаны в notices/Denwa-speaker.txt. |
 
 ## Перевод
 
