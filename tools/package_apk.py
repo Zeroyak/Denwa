@@ -33,5 +33,5 @@ with ZipFile(runtime) as source, ZipFile(directory / "resources.apk") as res, \
         if file.suffix not in (".txt", ".html") or file.is_symlink():
             raise SystemExit(f"Unexpected notice {file}")
         put("assets/notices/" + file.name, file.read_bytes(), True)
-    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md"):
+    for name in ("LICENSE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.en.md"):
         put("assets/notices/" + name, Path(name).read_bytes(), True)

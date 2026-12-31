@@ -1,5 +1,7 @@
 # Локальная сборка
 
+**Русский** · [English](build.en.md)
+
 Проверенная среда — macOS arm64, Bash, Python 3.10.6, JDK 17, Android SDK Platform 33 и Build Tools 33.0.0. Минимальный API 31, целевой 34. Скрипты работают без Gradle и доступа к сети. Все пути в переменных окружения должны быть абсолютными.
 
 ## APK из зафиксированного набора
@@ -48,7 +50,7 @@ runtime.py требует новое имя архива. При намерен�
 - sentencepiece-0.2.0 и llama.cpp-b13747 — распакованные исходники соответствующих версий.
 - ja.tzf.gz и silero_vad.onnx.gz — архивы из каталога models на указанной ревизии TinyASR.
 - ja_ru — результат конвертации OPUS-MT. Для повторной конвертации используйте Python 3.10, torch 2.7.1, transformers 4.48.3, ctranslate2 4.6.0, sentencepiece и numpy 1.26.4. Из локального снимка выполните `ct2-transformers-converter --model opus --output_dir ja_ru/model --quantization int8`, скопируйте source.spm, target.spm и README.md в ja_ru. Побайтовое совпадение повторной конвертации не проверялось.
-- 3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx и libsherpa-onnx-jni.so из jniLibs/arm64-v8a [архива Android](https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.23/sherpa-onnx-v1.12.23-android-static-link-onnxruntime.tar.bz2). Собранная поставщиком JNI-библиотека используется как внешний вход.
+- 3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx из [релиза моделей голосов](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models) и libsherpa-onnx-jni.so из jniLibs/arm64-v8a [архива Android](https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.12.23/sherpa-onnx-v1.12.23-android-static-link-onnxruntime.tar.bz2). Собранная поставщиком JNI-библиотека используется как внешний вход.
 
 ## Необязательное уточнение
 
