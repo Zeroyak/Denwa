@@ -8,6 +8,16 @@
 
 CAM++ и HY-MT необязательны. [Свои файлы можно выбрать в приложении](INSTALL.md#дополнительные-модели). Веса обеих моделей в APK не входят.
 
+[Установка](INSTALL.md#русский) · [Конфиденциальность](PRIVACY.md) · [Сообщить о проблеме](https://github.com/Zeroyak/Denwa/issues/new/choose)
+
+## Интерфейс
+
+Xiaomi 11T Pro · Android 14 · Denwa 0.29.3 (34)
+
+| Перевод японской речи | Настройка субтитров | Импорт моделей |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="240" alt="Перевод японской речи"> | <img src="docs/screenshots/captions.png" width="240" alt="Настройка субтитров"> | <img src="docs/screenshots/models.png" width="240" alt="Импорт моделей"> |
+
 ## Первый запуск
 
 1. Установите [подписанный APK](INSTALL.md) или [соберите приложение](docs/build.md). Дождитесь загрузки моделей.

@@ -1,0 +1,51 @@
+name: Ошибка / Bug report
+description: Сообщить о проблеме с Denwa / Report a problem with Denwa
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Пишите по-русски или по-английски. Используйте вымышленный пример. Не прикладывайте записи, личные реплики, номера, полные логи и файлы моделей.
+        English or Russian is welcome. Use a fictional example. Omit recordings, private transcripts, phone numbers, raw logs and model files.
+  - type: input
+    id: environment
+    attributes:
+      label: Версия Denwa, модель телефона и Android / Denwa version, phone model and Android
+      placeholder: Denwa 0.29.3 (34), Xiaomi 11T Pro, Android 14, HyperOS 1
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Где возникает ошибка? / Where does it happen?
+      options:
+        - Звонок / Phone call
+        - Звук устройства / Device audio
+        - Окружающая речь / Microphone
+        - Установка или импорт / Installation or import
+        - Интерфейс / Interface
+        - Другое / Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: options
+    attributes:
+      label: Что включено? / Which features are enabled?
+      options:
+        - label: CAM++
+        - label: HY-MT
+        - label: Громкая связь / Automatic speakerphone
+        - label: Служба Denwa / Denwa accessibility service
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить? / Steps to reproduce
+      description: Укажите приложение или звонилку, если важно. / Include the media app or dialer if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Что ожидали и что произошло? / Expected and actual behavior
+    validations:
+      required: true

@@ -8,6 +8,16 @@ Denwa displays live Japanese speech and its Russian translation over phone calls
 
 CAM++ and HY-MT are optional. [Import your own files](INSTALL.md#optional-models) in the app. The APK includes neither model.
 
+[Installation](INSTALL.md#english) · [Privacy](PRIVACY.en.md) · [Report an issue](https://github.com/Zeroyak/Denwa/issues/new/choose)
+
+## Screenshots
+
+Xiaomi 11T Pro · Android 14 · Denwa 0.29.3 (34)
+
+| Translate Japanese speech | Adjust the caption window | Import optional models |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/home.png" width="240" alt="Translate Japanese speech"> | <img src="docs/screenshots/captions.png" width="240" alt="Adjust the caption window"> | <img src="docs/screenshots/models.png" width="240" alt="Import optional models"> |
+
 ## Getting started
 
 1. [Install the signed APK](INSTALL.md) or [build it locally](docs/build.en.md). Open Denwa and wait for the models to load.

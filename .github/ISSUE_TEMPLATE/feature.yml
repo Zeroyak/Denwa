@@ -1,0 +1,27 @@
+name: Предложение / Feature request
+description: Предложить улучшение Denwa / Suggest an improvement to Denwa
+title: "[Idea] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Используйте вымышленный сценарий без личных данных и записей разговоров.
+        Describe a fictional scenario without personal data or recordings.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какая задача сейчас неудобна? / What is difficult today?
+      description: Укажите режим и ситуацию. / Describe the mode and context.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Как должно работать? / What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Что важно сохранить? / What constraints matter?
+      placeholder: Работа без сети, задержка, батарея / Offline use, latency, battery life
