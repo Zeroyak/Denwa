@@ -2,6 +2,10 @@
 
 [Русский](CHANGELOG.md) · **English**
 
+## 0.29.3
+
+- Build ONNX Runtime 1.17.1 from source. Load optional CAM++ weights from local storage after SHA-256 verification. Switch to the Denwa Release signing certificate.
+
 ## 0.29.2
 
 - Rebuilt sherpa-onnx for CAM++ voice embeddings only. Removed speech synthesis and the built-in diarization module. Denwa still labels speakers using its own algorithm.

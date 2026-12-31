@@ -24,6 +24,8 @@ while read -r digest name url; do
   mkdir "$src/$name"
   tar -xf "$archive" --strip-components 1 -C "$src/$name"
 done < native/speaker/sources.lock
+# Use only the locally built ONNX Runtime, never a vendor static binary.
+cp -R "${DENWA_ORT_DIR:?Set DENWA_ORT_DIR to the output of native/ort/build.sh}" "$src/ort"
 cmake -G Ninja -S native/speaker -B "$tmp/obj" -DINPUT="$src" \
   -DCMAKE_TOOLCHAIN_FILE="$ndk/build/cmake/android.toolchain.cmake" \
   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DCMAKE_BUILD_TYPE=Release

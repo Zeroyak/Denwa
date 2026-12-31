@@ -6,12 +6,12 @@
 
 ## APK из зафиксированного набора
 
-Задайте JAVA_HOME, ANDROID_HOME и DENWA_RUNTIME. Последняя переменная указывает на локальный runtime-0292.zip. Для этого снимка его SHA-256 равен `f18477577d8c23e2e523e9d659f6325cdc155e48f4b29df62dfb01a1ef746ea5`. Внутри 9 файлов моделей и 4 библиотеки. Все 13 сверяются с config/runtime.sha256. Допустим также APK с идентичным набором байт. Старый APK до пересборки JNI имеет другие хеши.
+Задайте JAVA_HOME, ANDROID_HOME и DENWA_RUNTIME. Последняя переменная указывает на локальный runtime-0293.zip. Для этого снимка его SHA-256 равен `309a633258d6431cdb8fc34261f9929c0456968d09a555b2eb068611ec6221fc`. Внутри 8 файлов моделей и 4 библиотеки. Все 12 сверяются с config/runtime.sha256. Допустим также APK с идентичным набором байт. Старый APK до пересборки JNI имеет другие хеши.
 
 ```bash
 export JAVA_HOME="$(/usr/libexec/java_home -v 17)"
 export ANDROID_HOME="$HOME/Library/Android/sdk"
-export DENWA_RUNTIME="$HOME/denwa-deps/runtime-0292.zip"
+export DENWA_RUNTIME="$HOME/denwa-deps/runtime-0293.zip"
 bash build.sh
 shasum -a 256 build/Denwa-unsigned.apk
 ```
@@ -37,7 +37,11 @@ export DENWA_DEPS="$HOME/denwa-deps/native-deps"
 (cd "$DENWA_DEPS" && shasum -a 256 -c ../native-deps.sha256)
 bash native/build.sh
 export DENWA_SPEAKER_CACHE="$HOME/denwa-deps/speaker"
-bash native/speaker/build.sh
+export DENWA_ORT_WORK="$HOME/denwa-deps/ort-1.17.1"
+export DENWA_ORT_DIR="$DENWA_ORT_WORK/dist"
+# CMake 4.0.3, NDK 27.2.12479018, macOS arm64
+bash native/ort/build.sh --fetch
+bash native/speaker/build.sh --fetch
 python3 tools/runtime.py "$DENWA_DEPS" "$PWD/build/runtime.zip"
 export DENWA_RUNTIME="$PWD/build/runtime.zip"
 bash build.sh
@@ -52,9 +56,9 @@ runtime.py требует новое имя архива. При намерен�
 - sentencepiece-0.2.0 и llama.cpp-b13747 — распакованные исходники соответствующих версий.
 - ja.tzf.gz и silero_vad.onnx.gz — архивы из каталога models на указанной ревизии TinyASR.
 - ja_ru — результат конвертации OPUS-MT. Для повторной конвертации используйте Python 3.10, torch 2.7.1, transformers 4.48.3, ctranslate2 4.6.0, sentencepiece и numpy 1.26.4. Из локального снимка выполните `ct2-transformers-converter --model opus --output_dir ja_ru/model --quantization int8`, скопируйте source.spm, target.spm и README.md в ja_ru. Побайтовое совпадение повторной конвертации не проверялось.
-- 3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx из [релиза моделей голосов](https://github.com/k2-fsa/sherpa-onnx/releases/tag/speaker-recongition-models).
+Для определения голосов нужен отдельный файл CAM++. Веса в APK не входят. Если у вас есть право использовать эту модель, поместите её в `Android/media/jp.denwa.jaru/voice.onnx` и перезапустите приложение. Denwa сверит SHA-256 с `config/ja-ru.json`. Распознавание и перевод работают и без этого файла.
 
-Модулю голосов нужен NDK 27.2.12479018. Путь можно указать в DENWA_SPEAKER_NDK. После задания переменной кеша один раз выполните `bash native/speaker/build.sh --fetch` для загрузки и проверки пяти архивов. Дальше сборка работает без сети. Используйте JNI из build/native. Старый готовый JNI содержит синтез речи и для этой сборки не подходит.
+Модулю голосов нужен NDK 27.2.12479018. Путь можно указать в DENWA_SPEAKER_NDK. После задания переменной кеша один раз выполните `bash native/speaker/build.sh --fetch` для загрузки и проверки четырёх архивов. Дальше сборка работает без сети. Используйте JNI из build/native. Старый готовый JNI содержит синтез речи и для этой сборки не подходит.
 
 ## Необязательное уточнение
 

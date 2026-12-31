@@ -9,6 +9,8 @@ runtime = Path(sys.argv[2])
 pins = {}
 for line in Path("config/runtime.sha256").read_text().splitlines():
     digest, name = line.split("  ")
+    if name == "assets/models/voice.onnx":
+        raise SystemExit("Voice embeddings model must be installed separately")
     pins[name] = digest
 
 

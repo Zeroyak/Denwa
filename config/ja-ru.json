@@ -6,6 +6,7 @@
   "voiceActivity": "silero.onnx",
   "translator": "ja_ru",
   "speakerModel": "voice.onnx",
+  "speakerSha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b",
   "refinement": "hy15.gguf",
   "refinementSha256": "4383ac0c3c8e476de98ff979c2a3f069f8c4fb385e7860cf2d28da896cc477c7"
 }

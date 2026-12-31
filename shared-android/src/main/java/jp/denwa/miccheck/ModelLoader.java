@@ -47,10 +47,14 @@ final class ModelLoader {
         tinyReady = true;
         Log.i("DenwaLive", BuildInfo.TAG + " loaded ms=" + (Engine.now() - t));
         try {
-          System.loadLibrary("sherpa-onnx-jni");
-          Voices.model = new com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor(
-              Engine.root + "/" + LanguagePair.SPEAKER_MODEL);
-          Log.i("DenwaLive", BuildInfo.TAG + " voices ready");
+          File voice = SpeakerFile.verified(c);
+          if (voice != null) {
+            System.loadLibrary("sherpa-onnx-jni");
+            Voices.model = new com.k2fsa.sherpa.onnx.SpeakerEmbeddingExtractor(voice.getPath());
+            Log.i("DenwaLive", BuildInfo.TAG + " voices ready");
+          } else {
+            Log.i("DenwaLive", BuildInfo.TAG + " no optional speaker model");
+          }
         } catch (Throwable ex) {
           Log.w("DenwaLive", BuildInfo.TAG + " voices unavailable", ex);
         }
