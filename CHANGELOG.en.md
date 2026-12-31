@@ -4,7 +4,10 @@
 
 ## 0.29.2
 
-- Local build with speaker-only JNI and updated notices. The voice model is unchanged.
+- Rebuilt sherpa-onnx for CAM++ voice embeddings only. Removed speech synthesis and the built-in diarization module. Denwa still labels speakers using its own algorithm.
+- Reduced APK size by 1.48 MB compared with 0.29.1. The speech, translation and speaker models are unchanged.
+- Expanded third-party notices and added build checks for the speaker library.
+- The signed APK supports [in-place upgrades from 0.29.1](INSTALL.md).
 
 ## 0.29.1 · First private release
 
